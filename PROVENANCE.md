@@ -1,7 +1,7 @@
 # Export provenance
 
 - Public repository: `https://github.com/tavisrudd/sym3-bst-selmer`
-- Exported-content SHA-256: `f0549aaf03e022f099ee6fa2f6e80e5acb847d83c9742952b20ac72a039572e0`
+- Exported-content SHA-256: `b7fac77911bc00aba2cc1c4493508baf07b4fce1b0b9248f9206cee35cf5e72a`
 - Export method: deterministic, content-addressed source materialization.
 - File hashes are recorded in `export-manifest.json`; the public Git commit is the repository's own `git rev-parse HEAD`.
 - Private source-authority and exporter-registry identifiers are deliberately not part of this public provenance record.
