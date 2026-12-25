@@ -19,6 +19,7 @@
 
 \newcommand{\Z}{\mathbf Z}
 \newcommand{\Q}{\mathbf Q}
+\newcommand{\C}{\mathbf C}
 \newcommand{\F}{\mathbf F}
 \newcommand{\PP}{\mathbf P}
 \newcommand{\OO}{\mathcal O}
@@ -56,7 +57,8 @@
 We prove a uniform residual line-field descent bound for the
 Bloch--Kato Selmer group of \(T = \Sym^{\ell-2} T_\ell(E)(-(\ell-3)/2)\)
 attached to an elliptic curve \(E/\Q\) and an odd prime \(\ell\) with
-surjective mod-\(\ell\) Galois representation. Embedding \(T/\ell T\)
+surjective mod-\(\ell\) Galois representation under local hypotheses at
+\(\ell\) and bad primes. Embedding \(T/\ell T\)
 into a module induced from the stabilizer field \(K\) of a line in
 \(E[\ell]\) reduces the Selmer group to a character eigenspace of units
 and ideal classes in a cyclic extension \(M/K\) of degree \(\ell-1\),
@@ -69,14 +71,21 @@ prove unconditionally that the two Buhler--Schoen--Top \(1\)-cycles on
 that \(\dim_{\F_5}\Sel_5(T)/5 \le 2 + \dim_{\F_5}\Cl(M)[5]^{(\theta)}\).
 The lower bound uses a finite-field Frobenius-graph detector that
 reduces the intersection on \(E^3_{\F_p}\) to a univariate polynomial
-of degree \(2p+2\). Assuming the Extended Riemann Hypothesis for the
-Hilbert class fields of the three degree-\(24\) character fields \(M\)
-(equivalently, for all unramified Hecke characters of \(M\)), we certify
-via Bach's prime bound \(12(\log|D_M|)^2\) that \(\Cl(M)\cong \Z/2\Z\),
+of degree \(2p+2\). Under the Extended Riemann Hypothesis (ERH) for the
+Hilbert class fields \(H_M\) of the three degree-\(24\) character fields
+\(M\) (equivalently, for \(\zeta_M\) and all characters of \(\Cl(M)\))
+together with the Riemann Hypothesis for \(\zeta(s)\), PARI's
+\texttt{bnfinit} (verifying prime ideals to the Greni\'e--Molteni
+uniform GRH bound \(4(\log|D_M|)^2\) together with the analytic
+Euler-product check for \(h_M R_M\)) certifies \(\Cl(M)\cong \Z/2\Z\),
 hence \(\Sel_5(\Sym^3 T_5(E)(-1)) \cong \Z_5^2\) with the two
 Buhler--Schoen--Top cycles as an integral basis, rational Bloch--Kato
 rank \(2\), and trivial \(5\)-primary Tate--Shafarevich group
-\(\Sha(\Sym^3 E)[5^\infty]=0\) in all three cases.
+\(\Sha(\Sym^3 E)[5^\infty]=0\) in all three cases. Importing the
+externally kernel-checked Lean~4 proofs of Dedekind-zeta ERH for
+arbitrary number fields (Alp\"oge--Anonymous--Claude; Sernau--Claude)
+at \(F = H_M\) and \(F = \Q\) discharges these ERH and RH hypotheses
+modulo those external formal developments.
 \end{abstract}
 
 \noindent\textbf{Keywords.} Bloch--Kato Selmer group; symmetric cube;
@@ -133,7 +142,7 @@ the image of \(H^1_f(\Q_p,T)\) in \(H^1(\Q_p,W)\), and define the
 residual Selmer group
 \[
   R_L(W) = \{a \in H^1(\Q,W) : \operatorname{loc}_p(a) \in L_p
-  \text{ for every prime } p\}.
+  \text{ for every finite prime } p\}.
 \]
 
 \begin{theorem}[Uniform line-field descent]\label{thm:uniform-descent}
@@ -217,17 +226,25 @@ and put \(T = \Sym^3 T_5(E)(-1)\), \(V = T \otimes_{\Z_5}\Q_5\), and
   \]
   and \(\Z_5\,\cl(A) \oplus \Z_5\,\cl(B)\) is a saturated rank-\(2\)
   direct summand of \(\Sel_5(T)\).
-\item \emph{Exact basis under ERH.} Assuming the Extended Riemann
-  Hypothesis for the Hilbert class field of \(M\) (equivalently, for the
-  Hecke \(L\)-functions of all unramified characters of \(M\)), we have
-  \(\Cl(M) \cong \Z/2\Z\) in all three cases. Therefore
-  \(\Cl(M)[5]^{(\theta)} = 0\), and for each of the three curves:
+\item \emph{Exact basis via GRH class-group bounds and ERH.} Under the
+  Extended Riemann Hypothesis for the Hilbert class field \(H_M\) of
+  \(M\) (equivalently, for \(\zeta_M\) and all characters of \(\Cl(M)\),
+  i.e., finite-order Hecke characters unramified at all finite and
+  infinite places) together with the Riemann Hypothesis for
+  \(\zeta(s)\), we have \(\Cl(M) \cong \Z/2\Z\) in all three cases.
+  Therefore \(\Cl(M)[5]^{(\theta)} = 0\), and for each of the three
+  curves:
   \[
     \Sel_5(\Sym^3 T_5(E)(-1))
       = \Z_5\,\cl(A) \oplus \Z_5\,\cl(B) \cong \Z_5^2,
   \]
   \(\dim_{\Q_5} H^1_f(\Q,V) = 2\), and
   \(\Sha(\Sym^3 E)[5^\infty] = 0\).
+  Importing the externally kernel-checked Lean~4 proofs of Dedekind-zeta
+  ERH for arbitrary number fields~\cite{AlpogeAnonClaude2026,Sernau2026}
+  at \(F = H_M\) and \(F = \Q\) discharges these ERH and RH hypotheses
+  modulo those external formal developments (see
+  Section~\ref{subsec:strategy} for the trust boundary).
 \end{enumerate}
 \end{theorem}
 
@@ -263,14 +280,46 @@ squarefree univariate polynomial \(F_p(u)\) of degree \(2p+2\). Two
 eligible primes suffice to certify a nonsingular \(2\times 2\) matrix
 over \(\F_5\) on each curve.
 
-The computational trust boundary is explicit and recorded in
+The computational and formal trust boundary is explicit and recorded in
 Section~\ref{sec:verification}: all arithmetic checks use
 PARI/GP~2.17.3~\cite{PARI}. Part~(1) of Theorem~\ref{thm:bst-selmer-basis}
-is unconditional and certificate-checked by scripts that do not call
-\texttt{bnfinit}. Part~(2) invokes PARI's \texttt{bnfinit(f, 1, [0.3, 12])},
-which verifies all prime ideals of \(M\) up to Bach's GRH-proven bound
-\(12(\log|D_M|)^2\)~\cite{Bach90}, certifying \(\Cl(M)\cong\Z/2\Z\)
-under ERH for the Hilbert class field of \(M\).
+is completely self-contained and unconditional, certificate-checked by
+scripts that do not call \texttt{bnfinit} and invoke neither ERH nor any
+external formal proof. Part~(2) combines two explicit external inputs:
+first, PARI's \texttt{bnfinit(f, 1, [0.3, 4])}, which verifies all prime
+ideals of \(M\) up to the Greni\'e--Molteni uniform GRH bound
+\(4(\log|D_M|)^2\)~\cite{GrenieMolteni18} (sharpening Bach's
+\(12(\log|D_M|)^2\) bound~\cite{Bach90}) together with PARI's analytic
+Euler-product check for \(h_M R_M\)~\cite{BDF08}, certifying
+\(\Cl(M)\cong\Z/2\Z\) under ERH for the Hilbert class field \(H_M\) of
+\(M\) and RH for \(\zeta(s)\); and second, the externally kernel-checked
+Lean~4 proofs of Dedekind-zeta ERH for arbitrary number
+fields~\cite{AlpogeAnonClaude2026,Sernau2026}, imported here as an
+external formal theorem rather than rebuilt locally. Both developments
+state ERH directly in terms of Mathlib's \texttt{NumberField.dedekindZeta}
+(with no custom definitions in the statement): for every number field
+\(F\), there exists an entire function \(Z\colon \C \to \C\) agreeing
+with \((s-1)\zeta_F(s)\) for \(\operatorname{Re}(s) > 1\) whose zeros in
+\(\operatorname{Re}(s) > 0\) all satisfy \(\operatorname{Re}(s) = 1/2\).
+As reported in~\cite{AlpogeAnonClaude2026} (project
+\texttt{14-l-function-zeros}, git tree \texttt{4f24903f}, Lean~v4.34.1 /
+Mathlib \texttt{d13f23b}), the proof
+\texttt{ExtendedRiemannHypothesisProofB.theoremProved} was built offline
+from source and passed eight independent kernel and comparator checks
+(\texttt{con-leche} and \texttt{con-ron}, each standalone and with
+\texttt{-{}-compare}, together with \texttt{nanoda}, \texttt{leanchecker},
+\texttt{leanchecker-paranoid}, and \texttt{lake comparator}) as well as
+whole-closure replays (\texttt{leanchecker -{}-fresh} and \texttt{lean4lean})
+from Lean's three standard axioms (\texttt{propext},
+\texttt{Classical.choice}, \texttt{Quot.sound}) alone; as reported
+in~\cite{Sernau2026} (commit \texttt{6b1a33c}, Lean~v4.36.0),
+\texttt{Theorems.extendedRiemannHypothesis\_entire} proves the same
+statement from the same three axioms. Because neither Lean development
+has been read in full by human referees and rebuilding
+\texttt{14-l-function-zeros} locally (\(29\) minutes on \(192\) cores
+in~\cite{AlpogeAnonClaude2026}) is omitted from our lightweight PARI
+\texttt{verification/} bundle, we keep Part~(1) strictly separated from
+Part~(2) and state the exact dependency explicitly.
 
 \section{Uniform line-field descent}\label{sec:uniform}
 
@@ -340,15 +389,22 @@ surjective onto \(\F_\ell^\times\). On \(\ker\theta\), the element
 \(a \in R_L(W)\) maps into \(A_0\), i.e., has \(\ell\)-divisible
 valuation at every finite place \(w\) of \(M\) lying over a prime \(p\).
 
-\emph{Case \(p \neq \ell\).} Here \(H^0(\Q_p,V) = H^1(\Q_p,V) = 0\) by
-weight considerations (at good and potential good primes, Frobenius
-eigenvalues on \(V\) have complex absolute value \(p^{1/2} \neq 1\); at
-multiplicative primes, the monodromy filtration on \(\Sym^n\) has
-Frobenius weights differing from \(0\)), so \(H^1_f(\Q_p,V) = 0\) and
+\emph{Case \(p \neq \ell\).} Here \(H^0(\Q_p,V) = 0\): at good and
+potentially good primes, Frobenius eigenvalues on \(V\) have complex
+absolute value \(p^{1/2} \neq 1\); at multiplicative primes, the
+monodromy operator \(N\) acts as a single Jordan block on \(V\), so
+\(V^{I_p} = \ker(N)\) is \(1\)-dimensional with Frobenius eigenvalue
+\(\pm p^{r+1}\) (complex absolute value \(p^{r+1} \neq 1\)). By
+self-duality \(H^2(\Q_p,V) \cong H^0(\Q_p,V)^\vee = 0\) and local Euler
+characteristic \(\chi(\Q_p,V) = 0\), it follows that
+\(H^1(\Q_p,V) = 0\), so \(H^1_f(\Q_p,V) = 0\) and
 \(L_p = \operatorname{im}(H^1(\Q_p,T) \to H^1(\Q_p,W))\).
 \begin{itemize}
 \item At a good prime \(p\), \(T\) is unramified and
-  \(H^0(\Q_p, T(-1)) = 0\) by weight, so by local Tate duality
+  \(H^0(\Q_p, T(-1)) = 0\) by weight (Frobenius eigenvalues have complex
+  absolute value \(p^{-1/2} \neq 1\)), so inflation-restriction gives
+  \(H^1(\Q_p,T)/H^1_{\mathrm{ur}}(\Q_p,T) \hookrightarrow
+  H^1(I_p,T)^{G_{\F_p}} = H^0(\Q_p,T(-1)) = 0\), i.e.,
   \(H^1(\Q_p,T) = H^1_{\mathrm{ur}}(\Q_p,T)\). Thus
   \(L_p \subset H^1_{\mathrm{ur}}(\Q_p,W)\), whose restriction to
   \(I_{M_w} \subset I_p\) vanishes, giving \(\ell\)-divisible valuation
@@ -359,13 +415,15 @@ Frobenius weights differing from \(0\)), so \(H^1_f(\Q_p,V) = 0\) and
   \(H^1(\Q_p,T) = 0\), so \(L_p = 0\) and \(a\) is locally trivial at
   \(p\).
 \item At a multiplicative prime \(p\) with \(\ell \nmid v_p(\Delta_{\min})\),
+  wild and prime-to-\(\ell\) tame inertia act trivially on \(T_\ell(E)\);
   choose a basis \((e_1, e_2)\) of \(T_\ell(E)\) in which a topological
   generator \(\gamma\) of the \(\ell\)-tame inertia quotient acts via
   \(\gamma e_1 = e_1\) and \(\gamma e_2 = e_2 + v_p(\Delta_{\min}) e_1\)
-  (see~\cite[Ch.~V]{Silverman09}). On \(T = \Sym^n T_\ell(E)(-r)\),
-  the operator \(\gamma - 1\) has entries \(j\,v_p(\Delta_{\min})\)
-  (\(1 \le j \le n = \ell - 2\)) on the superdiagonal, all of which are
-  \(\ell\)-adic units. Hence \(H^0(I_p, V/T) = (\Q_\ell/\Z_\ell)\,e_1^n\)
+  (see~\cite[Ch.~V]{Silverman09}). In the basis \(e_1^{n-j} e_2^j\)
+  (\(0 \le j \le n\)) of \(T = \Sym^n T_\ell(E)(-r)\), the operator
+  \(\gamma - 1\) is strictly upper triangular with superdiagonal entries
+  \(j\,v_p(\Delta_{\min})\) (\(1 \le j \le n = \ell - 2\)), all of which
+  are \(\ell\)-adic units. Hence \(H^0(I_p, V/T) = (\Q_\ell/\Z_\ell)\,e_1^n\)
   lifts into \(V^{I_p}\). Since \(H^1(\Q_p,V) = 0\), every class in
   \(H^1(\Q_p,T) = \delta(H^0(\Q_p,V/T))\) is represented by a cocycle
   vanishing on \(I_p\), so \(L_p \subset H^1_{\mathrm{ur}}(\Q_p,W)\).
@@ -382,9 +440,12 @@ Hence the \(\theta\)-idempotent annihilates the valuation at every place
 above \(\ell\), so every class in \((M^\times/M^{\times\ell})^{(\theta)}\)
 automatically has \(\ell\)-divisible valuation at all places above \(\ell\).
 
-Thus \(j(R_L(W)) \subset A_0\). Since \(\mu_\ell \not\subset M\), the
-standard Kummer exact sequence for \(\ell\)-divisible ideals gives
-\eqref{eq:unramified-seq}. To compute the unit rank, complex conjugation
+Thus \(j(R_L(W)) \subset A_0\). Since \(\ell \nmid |\Delta|\), taking
+\(\theta\)-eigenspaces in the standard Kummer exact sequence for
+\(\ell\)-divisible ideals gives~\eqref{eq:unramified-seq}. Because
+\(\mu_\ell \not\subset M\), \(\OO_M^\times\) has no \(\ell\)-torsion,
+and lifting \(\theta\) via the Teichm\"uller character lets us read the
+unit rank off the equivariant Dirichlet unit theorem. Complex conjugation
 \(c \in \GL_2(\F_\ell)\) has eigenvalues \(1\) and \(-1\). It fixes
 two lines of \(\PP^1(\F_\ell)\) and pairs the remaining \(\ell-1\) lines
 into \((\ell-1)/2\) complex-conjugate pairs. On the two fixed lines,
@@ -411,7 +472,7 @@ prime \(p \neq \ell\), we have \(H^0(\Q_p,V) = H^1(\Q_p,V) = 0\), so
 the exact sequence \(0 \to T \to V \to V/T \to 0\) gives
 \(H^0(\Q_p,V/T) \twoheadrightarrow H^1(\Q_p,T)\). Taking the preimage of
 \(H^1_f(\Q_p,V/T) = 0\) in \(H^1(\Q_p,W)\) gives
-\(H^0(\Q_p,V/T)/\ell \xrightarrow{\sim} H^1(\Q_p,T)/\ell = L_p\).
+\(H^0(\Q_p,V/T)/\ell \xrightarrow{\sim} H^1(\Q_p,T)/\ell \xrightarrow{\sim} L_p\).
 
 At \(p = \ell\), hypothesis \textup{(H1)} gives a \(G_{\Q_\ell}\)-filtration
 on \(E[\ell]\) with unramified quotient \(\mu_{a_\ell}\) (where
@@ -462,12 +523,13 @@ Assume \(\ell = 5\), \textup{(H1)} holds with \(a_5 \equiv 2\) or
 \end{lemma}
 
 \begin{proof}
-(1) Over \(\Q_5\), let \(T^+ = \operatorname{Fil}^2 T \subset T\) be
-the rank-\(2\) ordinary sublattice with \(V^+ = T^+[1/5]\) and
-\(W^+ = T^+/5T^+\). Since \(E\) has good ordinary reduction at \(5\) and
-\(V\) has Hodge--Tate weights \((-1,0,1,2)\), the Bloch--Kato finite
-subspace \(H^1_f(\Q_5,V)\) coincides with the image of
-\(H^1(\Q_5,V^+)\)~\cite{Greenberg89,BlochKato90}. By
+(1) Over \(\Q_5\), let \(T^+ \subset T\) be the rank-\(2\) ordinary
+sublattice spanned by the graded pieces \(j = 2, 3\) (Hodge--Tate
+weights \(1, 2\), where \(\Q_5(1)\) has weight \(1\)), with
+\(V^+ = T^+[1/5]\) and \(W^+ = T^+/5T^+\). Since \(E\) has good ordinary
+reduction at \(5\) and \(V\) has Hodge--Tate weights \((-1,0,1,2)\), the
+Bloch--Kato finite subspace \(H^1_f(\Q_5,V)\) coincides with the image
+of \(H^1(\Q_5,V^+)\) (both \(2\)-dimensional)~\cite{Greenberg89,BlochKato90}. By
 \eqref{eq:ordinary-graded}, the graded pieces of \(W/W^+\) are
 \(\psi_0 = \varepsilon^{-1}\mu_{a_5^3}\) and \(\psi_1 = \mu_{a_5}\),
 neither of which is trivial by \textup{(H1)}, so
@@ -540,8 +602,10 @@ three BST curves and their degree-\(24\) character fields \(M\).
 \centering
 \caption{Arithmetic data for the three BST curves at \(\ell = 5\).
 All fields \(M\) have signature \((4,10)\) and \(\Gal(M/K)\cong\Z/4\Z\).
-Class groups are certified under ERH for the Hilbert class field of
-\(M\) by PARI \texttt{bnfinit(f, 1, [0.3, 12])}.}
+Class groups are certified by PARI \texttt{bnfinit(f, 1, [0.3, 4])}
+under ERH for the Hilbert class field \(H_M\) of \(M\) and RH for
+\(\zeta(s)\) (discharged modulo the externally kernel-checked Lean~4 ERH
+proofs~\cite{AlpogeAnonClaude2026,Sernau2026}).}
 \label{tab:bst-fields}
 \begin{tabular}{@{}llllll@{}}
 \toprule
@@ -591,10 +655,12 @@ primes occur across the three curves:
 \begin{itemize}
 \item \(t = 4/3\) at \(p = 2\): Kodaira type \(III^*\) with
   \(v_2(j(E)) = 2 \ge 0\) and \(v_2(\Delta_{\min}) = 10\). Because
-  \(v_2(j(E)) \ge 0\), \(E\) attains good reduction over a totally
-  ramified extension of \(\Q_2\) of degree \(e\), and
-  \(12 \mid e\,v_2(\Delta_{\min}) = 10e\)~\cite[Ch.~VII]{Silverman09}
-  forces \(e\) to be even. Thus the inertia image in \(\SL_2(\F_5)\) has
+  \(v_2(j(E)) \ge 0\), let \(F/\Q_2^{\mathrm{ur}}\) be the minimal
+  extension over which \(E\) attains good reduction; by the Serre--Tate
+  criterion (since \(\gcd(5, 24) = 1\)), \(F = \Q_2^{\mathrm{ur}}(E[5])\)
+  has degree \(e = \#\bar\rho_{E,5}(I_2)\). Since
+  \(12 \mid e\,v_2(\Delta_{\min}) = 10e\)~\cite[Ch.~VII]{Silverman09},
+  \(e\) is even, so the inertia image in \(\SL_2(\F_5)\) has
   even order and contains the unique involution \(-I\), which acts as
   \((-1)^3 = -1\) on \(W = \Sym^3 E[5](-1)\), giving \(H^0(I_2, W) = 0\).
 \item \(t = 2\) at \(p = 7\): Kodaira type \(I_0^*\) with
@@ -630,11 +696,15 @@ Of the remaining three empirical order-two BST curves in~\cite{BST97},
 outside \textup{(H1)}; \(t = 5/9\) (\(N = 6384\)) and \(t = 1/8\)
 (\(N = 6216\)) satisfy \textup{(H1)}--\textup{(H3)} (both have
 \(a_5 = 2\), irreducible \(\psi_5\), and additive type \(I_3^*\) or
-\(III\) at \(2\) with \(H^0(I_2,W) = 0\)), but have larger degree-\(24\)
+\(III\) at \(2\) with \(H^0(I_2,W) = 0\); for \(t = 1/8\), conductor
+exponent \(f_2 = 3 > 2\) forces wild ramification at \(2\) and hence
+\(-I \in \bar\rho_{E,5}(I_2)\)), but have larger degree-\(24\)
 discriminants. For the non-BST curve \texttt{37a1}
 (\(y^2 + y = x^3 - x\)), the same \(\ell = 5\) construction gives
 \(D_M = 5^{25} 37^{16}\), rank-\(1\) ordinary row, and
-\(\Cl(M) \cong (\Z/2\Z)^2\) under ERH, yielding
+\(\Cl(M) \cong (\Z/2\Z)^2\) under ERH for \(H_M\) and RH for \(\zeta(s)\)
+(likewise discharged modulo the external formal
+developments~\cite{AlpogeAnonClaude2026,Sernau2026}), yielding
 \(\operatorname{rank}\Sel_5(\Sym^3 T_5(37\mathrm{a}1)(-1)) \le 2\).
 The auxiliary data in this remark are illustrative and are not included
 in the \texttt{verification/} replay bundle.
@@ -661,7 +731,9 @@ graph of Frobenius, and let \(\Gamma^{12} \subset E_{\F_p}^3\) be its
 pullback along the projection to the first two factors. For a
 codimension-\(2\) cycle \(Y\) on \(E_{\F_p}^3\), the intersection
 \(Y \cdot \Gamma^{12}\) is a \(0\)-cycle class; pushing forward to the
-third factor and projecting to the \(5\)-primary part defines
+third factor, applying the Albanese summation map
+\(\CH_0(E_{\F_p}) \to E(\F_p)\), and multiplying by \(m\) (which induces
+\(E(\F_p)/5 \xrightarrow{\sim} E(\F_p)[5]\)) defines
 \[
   \lambda_p(Y) = m \cdot \operatorname{pr}_{3,*}(Y \cdot \Gamma^{12})
   \in E(\F_p)[5] \cong \F_5.
@@ -675,7 +747,7 @@ projects to the Künneth \((1,1,1)\)-component and
 
 \begin{proposition}[Factorization and univariate evaluation]
 \label{prop:graph-detector}
-Let \(p \neq 5\) be a \(5\)-eligible prime of \(E_a\) not dividing the
+Let \(p \neq 2, 5\) be a \(5\)-eligible prime of \(E_a\) not dividing the
 denominators of \(a, -3-a\) or the numerators of \(a^2-4, (-3-a)^2-4\).
 \begin{enumerate}
 \item On homologically trivial cycles, the functional \(\lambda_p\)
@@ -759,9 +831,14 @@ at \(z=0\), \(X_1 = \infty\) while \(X_2 = 0\); at \(x=0\),
 \(X_1 = 0\) while \(X_2 \neq 0\). Hence every intersection point has
 \(u \neq 0\) and \(1/s = u^p\), i.e., \(s = u^{-p}\). Substituting
 \(s = u^{-p}\) into the conic and clearing \(u^{2p}\) yields
-\eqref{eq:univariate-P}. Because \(F_p(u)\) is squarefree and
-\(2s + au + a \neq 0\) (so \(Y_1 \neq 0\) and the double cover
-\((x:y:z) \mapsto (s,u)\) is étale) at every root, the intersection
+\eqref{eq:univariate-P}. Because \(F_p(u)\) is squarefree, its derivative
+\(F_p'(u) = u^{2p}(2u + as + a)\) is nonzero at every root, so \(s\) is
+a local coordinate on the conic and \(d(X_2 - X_1^p) = -s^{-2}\,ds \neq 0\)
+on \(C_a\). The degree-\(4\) \((\Z/2)^2\)-cover \((x:y:z) \mapsto (s,u)\)
+is \'etale on \(\{xyz \neq 0\}\) (as \(p\) is odd), and
+\(2s + au + a \neq 0\) gives \(Y_1 \neq 0\) and \(Y_2 = Y_1^p \neq 0\),
+so \(X_1, X_2\) are \'etale local coordinates on \(E_a\) and exactly two
+of the four lifts satisfy \(Y_2 = Y_1^p\). Hence the intersection
 \(\varphi(C_a) \cap \Gamma^{12}\) is transverse, with every point of
 multiplicity \(1\).
 
@@ -783,7 +860,10 @@ factor \(4\).
 (3) Since \(\phi \circ F = F \circ \phi\) on \(E_{-3-a}\), the pullback
 \((\phi \times \phi)^*[\Gamma_{F,E_a}]\) equals
 \(\deg(\phi)\,[\Gamma_{F,E_{-3-a}}] = 4\,[\Gamma_{F,E_{-3-a}}]\) in
-\(H^2(E_{-3-a}^2, \F_5(1))\). The projection formula yields
+\(H^2(E_{-3-a,\F_p}^2, \F_5(1))\) (the difference
+\(\sum_{K \in \ker\phi}(\Gamma_{F+K} - \Gamma_F)\) is \(4\)-torsion in
+\(\operatorname{Pic}^0(E_{-3-a,\F_p}^2)\) and \(4 \in \F_5^\times\)).
+The projection formula yields
 \(\lambda_p(\psi_* \Pi_* \Xi_{-3-a}) = 4\,\phi(\lambda_p(\Pi_* \Xi_{-3-a}))\).
 \end{proof}
 
@@ -797,8 +877,10 @@ generator \(G \in E_a(\F_p)[5]\)) computed by \texttt{detect\_bst.gp}.
 \begin{table}[ht]
 \centering
 \caption{Mod-\(5\) Frobenius-graph detector rows for \((A, B)\) on the
-three BST curves. At every listed prime, \(F_p(u)\) is squarefree and
-\(2s + au + a \neq 0\) at all roots.}
+three BST curves, recorded up to the common nonzero scalar
+\(3 \cdot 4 \equiv 2 \pmod 5\) and a fixed generator
+\(G \in E_a(\F_p)[5]\) at each prime. At every listed prime, \(F_p(u)\)
+is squarefree and \(2s + au + a \neq 0\) at all roots.}
 \label{tab:detector-rows}
 \begin{tabular}{@{}llll@{}}
 \toprule
@@ -815,23 +897,44 @@ BST \(t\) (\(N\)) & Eligible primes \(p\) & Mod-\(5\) rows \((\Lambda_p(A), \Lam
 (1) Since \(E_a^3\) is smooth and projective with good reduction at
 \(p = 5\), the \(5\)-adic Abel--Jacobi classes of the homologically
 trivial cycles \(A\) and \(B\) are crystalline at \(5\)
-(\cite{Niziol97,Nekovar00}) and hence lie in \(H^1_f(\Q,V)\); as
-\(A\) and \(B\) are integral cycles, \(\cl(A), \cl(B) \in \Sel_5(T)\).
+(\cite{Niziol97,Nekovar00}), and since \(D_{\mathrm{cris}}(V)^{\varphi=1} = 0\)
+and \(H^1(\Q_p,V) = 0\) for \(p \neq 5\), they lie in \(H^1_f(\Q,V)\).
+Because \(\mathcal Q, \mathcal T\) have integer coefficients and
+\(6 \in \Z_5^\times\) splits \(T\) off \(H^3(\overline{E}_a^3,\Z_5(2))\),
+we have \(\cl(A), \cl(B) \in \Sel_5(T)\).
 Combining Theorem~\ref{thm:uniform-descent}(2) with
 Proposition~\ref{prop:bst-upper} yields
 \(\dim_{\F_5}\Sel_5(T)/5 \le \dim_{\F_5} R_L(W) \le 2 + \dim_{\F_5}\Cl(M)[5]^{(\theta)}\)
-unconditionally. Since each curve has multiplicative reduction at \(3\),
-it has no complex multiplication, so the rational degree-\(4\) isogeny
-\(\phi\) is unique up to sign. By Proposition~\ref{prop:graph-detector}
+unconditionally; in particular \(\Sel_5(T)\) is finitely generated and
+torsion-free over \(\Z_5\). Since each curve has multiplicative reduction
+at \(3\), it has no complex multiplication, so the rational degree-\(4\)
+isogeny \(\phi\) is unique up to sign. By Proposition~\ref{prop:graph-detector}
 and Table~\ref{tab:detector-rows}, the first two primes for each curve
 give a \(2\times 2\) matrix of determinant \(3 \not\equiv 0 \pmod 5\),
 so \(\cl(A)\) and \(\cl(B)\) are linearly independent in \(\Sel_5(T)/5\).
-Because \(\Sel_5(T)\) is torsion-free, they generate a saturated
-rank-\(2\) direct summand.
+Because \(\Sel_5(T)\) is finitely generated and torsion-free, they
+generate a saturated rank-\(2\) direct summand.
 
-(2) Under ERH for the Hilbert class field of \(M\), PARI's
-\texttt{bnfinit(f, 1, [0.3, 12])} verifies all prime ideals up to Bach's
-GRH bound \(12(\log|D_M|)^2\)~\cite{Bach90} and gives
+(2) Let \(H_M\) be the Hilbert class field of \(M\). By class field
+theory, its Dedekind zeta function factors as
+\[
+  \zeta_{H_M}(s)
+    = \zeta_M(s) \prod_{1 \neq \psi \in \widehat{\Cl(M)}} L(s, \psi),
+\]
+where \((s-1)\zeta_M(s)\) and every nontrivial class-group \(L\)-function
+\(L(s, \psi)\) (\(\psi\) a finite-order Hecke character unramified at
+all finite and infinite places) are entire. Applying ERH for the
+Dedekind zeta function of \(H_M\) and RH for \(\zeta(s) = \zeta_\Q(s)\)
+---both discharged modulo the externally kernel-checked Lean~4 proofs
+for arbitrary number fields~\cite{AlpogeAnonClaude2026,Sernau2026}---shows
+that none of \(\zeta(s)\), \(\zeta_M(s)\), or \(L(s, \psi)\)
+(\(\psi \in \widehat{\Cl(M)}\)) has a zero with
+\(\operatorname{Re}(s) > 0\) and \(\operatorname{Re}(s) \neq 1/2\).
+Under these hypotheses, PARI's \texttt{bnfinit(f, 1, [0.3, 4])} verifies
+all prime ideals of \(M\) up to the Greni\'e--Molteni uniform GRH bound
+\(4(\log|D_M|)^2\)~\cite{GrenieMolteni18} (which already forces
+\(|\Cl(M)| \mid 2\) and \(\Cl(M)[5] = 0\)) together with the analytic
+Euler-product check for \(h_M R_M\)~\cite{BDF08}, certifying
 \(\Cl(M) \cong \Z/2\Z\) in all three cases (Table~\ref{tab:bst-fields}),
 so \(\Cl(M)[5]^{(\theta)} = 0\).
 Hence \(2 \le \dim_{\F_5}\Sel_5(T)/5 \le \dim_{\F_5} R_L(W) \le 2\),
@@ -871,21 +974,30 @@ under \(90\) seconds on a single core via
   \(X_2 = X_1^p\), curve membership of \((X_{\mathrm{std}}, Y_{\mathrm{std}})\),
   \(\F_p\)-rationality of every Frobenius orbit sum, and the nonzero
   determinants in Table~\ref{tab:detector-rows}.
-\item \texttt{erh\_class.gp} (ERH-conditional): runs
-  \texttt{bnfinit(f, 1, [0.3, 12])} on each of the three degree-\(24\)
+\item \texttt{erh\_class.gp} (ERH-conditional; ERH for \(H_M\) and RH for
+  \(\zeta(s)\) discharged externally modulo~\cite{AlpogeAnonClaude2026,Sernau2026}):
+  runs \texttt{bnfinit(f, 1, [0.3, 4])} on each of the three degree-\(24\)
   polynomials in \texttt{witnesses.txt}, verifying all prime ideals up
-  to Bach's GRH bound \(12(\log|D_M|)^2\), and asserts
-  \(\Cl(M) \cong \Z/2\Z\).
+  to the Greni\'e--Molteni uniform GRH bound
+  \(4(\log|D_M|)^2\)~\cite{GrenieMolteni18} together with PARI's analytic
+  Euler-product check for \(h_M R_M\)~\cite{BDF08}, and asserts
+  \(\Cl(M) \cong \Z/2\Z\). The external Lean~4 ERH proofs are imported as
+  externally kernel-checked results and are not rebuilt inside
+  \texttt{verification/}.
 \end{enumerate}
 
 \section{Open questions}\label{sec:open}
 
-Three concrete questions remain open. First, unconditional certification
-of \(\Cl(M)[5]^{(\theta)} = 0\) in degree \(24\) is out of reach for
+Three concrete questions remain open. First, a self-contained classical
+certification of \(\Cl(M)[5]^{(\theta)} = 0\) in degree \(24\)---independent
+of both ERH and external Lean~4 formalizations---is out of reach for
 PARI's stock Minkowski-bound loop \texttt{bnfcertify} (whose prime bound
 exceeds \(10^{12}\)); a relative analytic class-number or
 Stickelberger-style certificate targeting the \(\theta\)-component alone
-would remove ERH from Theorem~\ref{thm:bst-selmer-basis}(2). Second,
+would eliminate the external ERH dependency from
+Theorem~\ref{thm:bst-selmer-basis}(2) altogether (and formally certifying
+Bach's bound and the class-group relation check in Lean~4 would unify the
+computational and formal trust boundaries). Second,
 extending the \(5\)-adic Selmer basis to the remaining two good-at-\(5\)
 BST curves \(t = 5/9\) (\(N = 6384\)) and \(t = 1/8\) (\(N = 6216\))
 requires only a longer \texttt{bnfinit} computation on their larger

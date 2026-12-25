@@ -16,7 +16,7 @@ det_sum(a_rat, Ea, p) = {
   c = a^2 - 4;
   if(c == 0, error("p divides num(a^2 - 4)"));
   for(i = 1, #fa[,1],
-    if(fa[i,2] != 1, error("multiple root in P(t)"));
+    if(fa[i,2] != 1, error("multiple root in F_p(u)"));
     g = fa[i,1];
     d = poldegree(g);
     t = ffgen(g, 'w);

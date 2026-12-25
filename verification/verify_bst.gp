@@ -44,7 +44,7 @@ for(idx = 1, #data,
   B = D * (-1 + t^2 + 4*t) / 2;
   R = polresultant(psi5, numerator((y^2 - A)^2 - 5 * B^2), x);
   F = factor(R);
-  if(#F[,1] != 1 || poldegree(F[1,1]) != 24, error("resultant not irred deg 24"));
+  if(#F[,1] != 1 || F[1,2] != 2 || poldegree(F[1,1]) != 24, error("resultant not square of irred deg 24"));
   if(!nfisisom(f, F[1,1]), error("f not isomorphic to character field"));
 
   \\ 3. Build nf only (no bnfinit), check signature (4,10) and order-4 automorphism
